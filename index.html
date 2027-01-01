@@ -38,14 +38,25 @@
             <li>Measuring to ensure updates are a success</li>
             <li>And much more!</li>
           </ul>
-          <form>
+          <form novalidate>
             <div class="labels">
               <label for="email"> Email address </label>
-              <p class="error">Valid email required</p>
+              <p class="error" id="email-error" role="alert" aria-live="polite">
+                Valid email required
+              </p>
             </div>
-            <input type="text" id="email" placeholder="email@company.com" />
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="email@company.com"
+              autocomplete="email"
+              inputmode="email"
+              aria-describedby="email-error"
+              required
+            />
 
-            <button>Subscribe to monthly newsletter</button>
+            <button type="submit">Subscribe to monthly newsletter</button>
           </form>
         </div>
         <div class="image__container">
@@ -75,7 +86,7 @@
               button inside to confirm your subscription.
             </p>
           </div>
-          <button class="modal__close">Dismiss message</button>
+          <button class="modal__close" type="button">Dismiss message</button>
         </div>
       </section>
       <!-- Success message end -->
