@@ -4,27 +4,48 @@ const output = document.querySelector("#user__email");
 const formContainer = document.querySelector(".container");
 const modal = document.querySelector(".modal");
 const closeModal = document.querySelector(".modal__close");
+const errorMessage = form.querySelector(".error");
+
+const showValidationError = () => {
+  errorMessage.style.display = "inline-block";
+  input.classList.add("input--invalid");
+  input.setAttribute("aria-invalid", "true");
+  input.focus();
+};
+
+const clearValidationError = () => {
+  errorMessage.style.display = "none";
+  input.classList.remove("input--invalid");
+  input.removeAttribute("aria-invalid");
+};
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
 
-  const isValidEmail = /^[a-z0-9]+@[a-z]+\.[a-z]{2,3}$/;
+  const email = input.value.trim();
+  input.value = email;
 
-  if (isValidEmail.exec(input.value)) {
-    form.querySelector(".error").style.display = "none";
-    formContainer.style.display = "none";
-    modal.style.display = "grid";
-    output.textContent = input.value;
-  } else {
-    form.querySelector(".error").style.display = "inline-block";
-    input.style.border = "1px solid var(--tomato)";
-    input.style.color = "var(--tomato)";
-    input.style.backgroundColor = "hsla(4, 100%, 67%, 0.2)";
+  if (!input.checkValidity()) {
+    showValidationError();
+    return;
+  }
+
+  clearValidationError();
+  formContainer.style.display = "none";
+  modal.style.display = "grid";
+  output.textContent = email;
+});
+
+input.addEventListener("input", () => {
+  if (input.checkValidity()) {
+    clearValidationError();
   }
 });
 
 closeModal.addEventListener("click", () => {
   formContainer.style.display = "grid";
   modal.style.display = "none";
-  input.value = "";
+  form.reset();
+  clearValidationError();
+  input.focus();
 });
